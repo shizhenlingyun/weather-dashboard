@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather Dashboard</h1>
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button id="locationBtn" class="location-btn" title="Use current location">
+                    <i class="fas fa-location-dot"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Current Weather Section -->
+            <section class="current-weather" id="currentWeather">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading weather data...
+                </div>
+            </section>
+
+            <!-- Hourly Forecast Section -->
+            <section class="hourly-forecast" id="hourlyForecast">
+                <h2>Hourly Forecast</h2>
+                <div class="forecast-container" id="hourlyContainer"></div>
+            </section>
+
+            <!-- 5-Day Forecast Section -->
+            <section class="daily-forecast" id="dailyForecast">
+                <h2>5-Day Forecast</h2>
+                <div class="forecast-container" id="dailyContainer"></div>
+            </section>
+
+            <!-- Additional Details Section -->
+            <section class="details-grid" id="detailsGrid">
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-droplets"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">Humidity</p>
+                        <p class="detail-value" id="humidity">--%</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-wind"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">Wind Speed</p>
+                        <p class="detail-value" id="windSpeed">-- m/s</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-eye"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">Visibility</p>
+                        <p class="detail-value" id="visibility">-- km</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-gauge"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">Pressure</p>
+                        <p class="detail-value" id="pressure">-- mb</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-cloud-rain"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">Feels Like</p>
+                        <p class="detail-value" id="feelsLike">--°C</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-sun"></i></div>
+                    <div class="detail-content">
+                        <p class="detail-label">UV Index</p>
+                        <p class="detail-value" id="uvIndex">--</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message"></div>
+        </main>
+
+        <footer>
+            <p>Weather Dashboard | Data from <a href="https://openweathermap.org" target="_blank">OpenWeatherMap API</a></p>
+            <p class="last-updated">Last updated: <span id="lastUpdated">--</span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
